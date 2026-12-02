@@ -35,6 +35,7 @@ public class BusinessOperationLogger {
     private final SensitiveDataMasker masker;
     private final ObjectMapper objectMapper;
 
+    /** Creates the business operation logger. */
     public BusinessOperationLogger(
             LoggingProperties properties,
             ValidationProperties validationProperties,

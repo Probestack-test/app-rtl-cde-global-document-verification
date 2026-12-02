@@ -31,6 +31,7 @@ public class LoggingConfig {
 
     private final LoggingProperties properties;
 
+    /** Creates the logging config. */
     public LoggingConfig(LoggingProperties properties) {
         this.properties = properties;
     }

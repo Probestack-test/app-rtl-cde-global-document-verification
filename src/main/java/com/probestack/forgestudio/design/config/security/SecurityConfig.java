@@ -1,5 +1,7 @@
 package com.probestack.forgestudio.design.config.security;
 
+import com.probestack.forgestudio.design.ratelimit.RateLimitFilter;
+import com.probestack.forgestudio.design.ratelimit.RateLimitProperties;
 import com.probestack.forgestudio.design.security.oauth2.AudienceValidator;
 import com.probestack.forgestudio.design.security.oauth2.OAuth2KeyService;
 
@@ -17,10 +19,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -48,6 +52,7 @@ import org.springframework.security.oauth2.server.authorization.settings.Authori
 import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
 import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
@@ -56,10 +61,13 @@ import org.springframework.security.web.util.matcher.RequestMatcher;
  */
 @Configuration
 @EnableWebSecurity
-@org.springframework.boot.context.properties.EnableConfigurationProperties(OAuth2SecurityProperties.class)
+@org.springframework.boot.context.properties.EnableConfigurationProperties({OAuth2SecurityProperties.class, RateLimitProperties.class})
 public class SecurityConfig {
 
     private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
+
+    private static final String SCOPE_READ = "SCOPE_api.read";
+    private static final String SCOPE_WRITE = "SCOPE_api.write";
 
     private static final String[] PUBLIC_ENDPOINTS = {
             "/",
@@ -67,14 +75,11 @@ public class SecurityConfig {
             "/actuator/health",
             "/actuator/health/**",
             "/actuator/info",
-            "/actuator/metrics",
-            "/actuator/metrics/**",
             "/actuator/prometheus",
-            "/actuator/loggers",
-            "/actuator/loggers/**",
             "/swagger-ui.html",
             "/swagger-ui/**",
-            "/v3/api-docs/**"
+            "/v3/api-docs/**",
+            "/openapi/**"
     };
 
     /**
@@ -118,12 +123,22 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain apiSecurityFilterChain(
             HttpSecurity http,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            RateLimitProperties rateLimit,
+            @Value("${openapi.globalDocumentVerification.base-path:/business/global-docs-verification/v1}") String basePath
     ) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
+                .addFilterAfter(new RateLimitFilter(rateLimit, objectMapper), BearerTokenAuthenticationFilter.class)
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
+                        // the scopes of the API, as the OpenAPI document declares them
+                        .requestMatchers(HttpMethod.POST, basePath + "/status", basePath + "/image-requests")
+                                .hasAnyAuthority(SCOPE_READ, SCOPE_WRITE)
+                        .requestMatchers(HttpMethod.POST, basePath + "/initiate", basePath + "/initiate-token",
+                                basePath + "/image-verification").hasAuthority(SCOPE_WRITE)
+                        // changing a log level at runtime is a write; reading metrics and levels needs a token
+                        .requestMatchers(HttpMethod.POST, "/actuator/loggers/**").hasAuthority(SCOPE_WRITE)
                         .anyRequest().authenticated())
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint(authenticationEntryPoint(objectMapper))
@@ -142,9 +157,16 @@ public class SecurityConfig {
             OAuth2SecurityProperties properties,
             PasswordEncoder passwordEncoder
     ) {
+        String clientSecret = properties.getClientSecret();
+        if (clientSecret == null || clientSecret.isBlank()) {
+            if (properties.isSelfContainedMode()) {
+                throw new IllegalStateException("APP_SECURITY_OAUTH2_CLIENT_SECRET must be set from the secret store; the service has no default secret");
+            }
+            clientSecret = UUID.randomUUID().toString(); // enterprise mode never issues tokens here
+        }
         RegisteredClient.Builder builder = RegisteredClient.withId(UUID.randomUUID().toString())
                 .clientId(properties.getClientId())
-                .clientSecret(passwordEncoder.encode(properties.getClientSecret()))
+                .clientSecret(passwordEncoder.encode(clientSecret))
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
                 .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
                 .tokenSettings(TokenSettings.builder()
@@ -223,6 +245,10 @@ public class SecurityConfig {
             if (OAuth2TokenType.ACCESS_TOKEN.equals(context.getTokenType())) {
                 context.getClaims().audience(java.util.List.of(properties.getAudience()));
                 context.getClaims().claim("client_id", context.getRegisteredClient().getClientId());
+                // a caller that asks for no scope gets the scopes of its client, so a plain client credentials call works
+                if (context.getAuthorizedScopes() == null || context.getAuthorizedScopes().isEmpty()) {
+                    context.getClaims().claim("scope", context.getRegisteredClient().getScopes());
+                }
                 log.info("Security token issued. eventType=SECURITY_TOKEN_ISSUED, clientId={}, audience={}, issuer={}, expiresInSeconds={}, keyStrategy={}",
                         context.getRegisteredClient().getClientId(),
                         properties.getAudience(),

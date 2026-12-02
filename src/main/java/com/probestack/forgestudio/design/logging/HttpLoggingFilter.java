@@ -41,6 +41,7 @@ public class HttpLoggingFilter extends OncePerRequestFilter {
     private final SensitiveDataMasker masker;
     private final ObjectMapper objectMapper;
 
+    /** Creates the http logging filter. */
     public HttpLoggingFilter(
             LoggingProperties properties,
             SensitiveDataMasker masker,

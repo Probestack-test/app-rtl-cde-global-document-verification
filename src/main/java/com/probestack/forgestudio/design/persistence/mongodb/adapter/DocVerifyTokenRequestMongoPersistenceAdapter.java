@@ -13,37 +13,44 @@ import org.springframework.stereotype.Component;
 public class DocVerifyTokenRequestMongoPersistenceAdapter implements DocVerifyTokenRequestDomainRepository {
     private final DocVerifyTokenRequestMongoRepository repository;
 
+    /** Creates the doc verify token request mongo persistence adapter. */
     public DocVerifyTokenRequestMongoPersistenceAdapter(
             DocVerifyTokenRequestMongoRepository repository) {
         this.repository = repository;
     }
 
+    /** Save. */
     @Override
     public DocVerifyTokenRequest save(DocVerifyTokenRequest docVerifyTokenRequest) {
         DocVerifyTokenRequestDocument document = toDocument(docVerifyTokenRequest);
         return toDomain(repository.save(document));
     }
 
+    /** Find by id. */
     @Override
     public Optional<DocVerifyTokenRequest> findById(String id) {
         return repository.findById(id).map(this::toDomain);
     }
 
+    /** Find all. */
     @Override
     public List<DocVerifyTokenRequest> findAll() {
         return repository.findAll().stream().map(this::toDomain).toList();
     }
 
+    /** Exists by id. */
     @Override
     public boolean existsById(String id) {
         return repository.existsById(id);
     }
 
+    /** Delete by id. */
     @Override
     public void deleteById(String id) {
         repository.deleteById(id);
     }
 
+    /** Count. */
     @Override
     public long count() {
         return repository.count();

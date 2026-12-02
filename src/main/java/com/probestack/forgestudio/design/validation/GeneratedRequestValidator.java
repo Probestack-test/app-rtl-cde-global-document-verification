@@ -26,6 +26,7 @@ public class GeneratedRequestValidator {
     private final ValidationProperties properties;
     private final Validator validator;
 
+    /** Creates the generated request validator. */
     public GeneratedRequestValidator(ValidationProperties properties, Validator validator) {
         this.properties = properties;
         this.validator = validator;

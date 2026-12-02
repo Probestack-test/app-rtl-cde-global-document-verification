@@ -13,37 +13,44 @@ import org.springframework.stereotype.Component;
 public class DocVerifyImageRequestMongoPersistenceAdapter implements DocVerifyImageRequestDomainRepository {
     private final DocVerifyImageRequestMongoRepository repository;
 
+    /** Creates the doc verify image request mongo persistence adapter. */
     public DocVerifyImageRequestMongoPersistenceAdapter(
             DocVerifyImageRequestMongoRepository repository) {
         this.repository = repository;
     }
 
+    /** Save. */
     @Override
     public DocVerifyImageRequest save(DocVerifyImageRequest docVerifyImageRequest) {
         DocVerifyImageRequestDocument document = toDocument(docVerifyImageRequest);
         return toDomain(repository.save(document));
     }
 
+    /** Find by id. */
     @Override
     public Optional<DocVerifyImageRequest> findById(String id) {
         return repository.findById(id).map(this::toDomain);
     }
 
+    /** Find all. */
     @Override
     public List<DocVerifyImageRequest> findAll() {
         return repository.findAll().stream().map(this::toDomain).toList();
     }
 
+    /** Exists by id. */
     @Override
     public boolean existsById(String id) {
         return repository.existsById(id);
     }
 
+    /** Delete by id. */
     @Override
     public void deleteById(String id) {
         repository.deleteById(id);
     }
 
+    /** Count. */
     @Override
     public long count() {
         return repository.count();

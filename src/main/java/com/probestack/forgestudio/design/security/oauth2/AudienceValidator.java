@@ -15,10 +15,12 @@ public class AudienceValidator implements OAuth2TokenValidator<Jwt> {
 
     private final String expectedAudience;
 
+    /** Creates the audience validator. */
     public AudienceValidator(String expectedAudience) {
         this.expectedAudience = expectedAudience;
     }
 
+    /** Validate. */
     @Override
     public OAuth2TokenValidatorResult validate(Jwt jwt) {
         if (!StringUtils.hasText(expectedAudience)) {

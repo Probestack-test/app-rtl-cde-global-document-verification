@@ -25,12 +25,14 @@ public class DocumentVerificationInitiateApiController implements DocumentVerifi
 
     private final GeneratedRequestValidator generatedRequestValidator;
 
+    /** Creates the document verification initiate api controller. */
     @Autowired()
     public DocumentVerificationInitiateApiController(DocumentVerificationInitiateService documentVerificationInitiateService, GeneratedRequestValidator generatedRequestValidator) {
         this.documentVerificationInitiateService = documentVerificationInitiateService;
         this.generatedRequestValidator = generatedRequestValidator;
     }
 
+    /** Document verification initiate. */
     @Override()
     public ResponseEntity<DocVerifyInitiateResponse> documentVerificationInitiate(String efxClientCorrelationId, @RequestBody() DocVerifyInitiateRequest docVerifyInitiateRequest) {
         log.info("Processing documentVerificationInitiate request");

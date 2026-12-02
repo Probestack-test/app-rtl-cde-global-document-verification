@@ -36,13 +36,32 @@ Set the `baseUrl` collection variable to:
 - Local: `http://localhost:8080`
 - Cloud Run: your deployed service URL
 
+## What this service does
+Every operation is answered by the Equifax Global Document Verification API. The caller gets a token from this service (`POST /oauth2/token`), calls the same paths Equifax uses under `/business/global-docs-verification/v1`, and the service gets its own token from Equifax (client credentials, kept until shortly before it ends), forwards the request body exactly as received and returns Equifax's status and body unchanged.
+
+| Setting | Environment variable | Default |
+|---|---|---|
+| Equifax API | `EQUIFAX_BASE_URL` | `https://api.sandbox.equifax.com/business/global-docs-verification/v1` |
+| Equifax token address | `EQUIFAX_TOKEN_URL` | `https://api.sandbox.equifax.com/v2/oauth/token` |
+| Equifax client id | `EQUIFAX_CLIENT_ID` | the Equifax sandbox client of the demo (fallback in application.properties) |
+| Equifax client secret | `EQUIFAX_CLIENT_SECRET` | the secret of that client (fallback; override from the secret store) |
+| Scope to request | `EQUIFAX_SCOPE` | empty: all scopes of the Equifax application |
+| Equifax response timeout | `EQUIFAX_READ_TIMEOUT` | `60s` |
+| Secret of the service token client | `APP_SECURITY_OAUTH2_CLIENT_SECRET` | demo fallback in application.properties; override it |
+
+Answers of this service itself: `401` no or invalid token, `400` invalid request or missing `efx-client-correlationId`, `503` Equifax credentials not set, `502` Equifax refused the credentials or could not be reached, `504` Equifax did not answer in time. Every other status is Equifax's own.
+
+Also in the service: scopes (`api.read`, `api.write`), a limit of 120 calls per minute per consumer (429 with `Retry-After`), `Idempotency-Key` on the operations that start something, and an audit record of every call in the MongoDB collection `global_document_verification_audit_log` (see `docs/governance/governance_compliance.md`).
+
+On Cloud Run the service tokens are signed with a key made at start (`APP_SECURITY_OAUTH2_KEY_STRATEGY=GENERATED_ON_STARTUP`), so with more than one instance a token from one is refused by another. Run one instance, or set the RSA key variables.
+
 ## Default API Behavior
 Generated APIs are Mongo-backed scaffolds:
 - `POST` operations persist request data and return `201`
 - list `GET` operations return persisted records
 - `GET /{id}` operations return a persisted record or `404`
 - `DELETE /{id}` operations delete persisted records and return `204`
-- domain-specific business operations return `501 NOT_IMPLEMENTED` until implemented
+- the five document verification operations are answered by Equifax (see above)
 
 ## MongoDB Persistence
 Generated services use the configured MongoDB connection in `spring.data.mongodb.uri`.
@@ -86,7 +105,7 @@ Full documentation:
 
 ```bash
 curl -X POST http://localhost:8080/oauth2/token \
-  -u generated-service-client:change-me \
+  -u generated-service-client:"$APP_SECURITY_OAUTH2_CLIENT_SECRET" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=client_credentials&scope=api.read api.write"
 ```

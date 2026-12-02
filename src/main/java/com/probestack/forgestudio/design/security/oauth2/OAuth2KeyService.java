@@ -31,6 +31,7 @@ public class OAuth2KeyService {
     private final OAuth2SecurityProperties properties;
     private RSAKey signingKey;
 
+    /** Creates the oauth2 key service. */
     public OAuth2KeyService(OAuth2SecurityProperties properties) {
         this.properties = properties;
     }
@@ -55,10 +56,12 @@ public class OAuth2KeyService {
         }
     }
 
+    /** Returns the signing key. */
     public RSAKey getSigningKey() {
         return signingKey;
     }
 
+    /** Returns the public key. */
     public RSAPublicKey getPublicKey() {
         try {
             return signingKey.toRSAPublicKey();

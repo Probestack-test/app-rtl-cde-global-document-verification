@@ -10,11 +10,13 @@ public class GeneratedValidationException extends RuntimeException {
 
     private final List<String> errors;
 
+    /** Creates the generated validation exception. */
     public GeneratedValidationException(List<String> errors) {
         super(String.join("; ", errors));
         this.errors = List.copyOf(errors);
     }
 
+    /** Returns the errors. */
     public List<String> getErrors() {
         return errors;
     }

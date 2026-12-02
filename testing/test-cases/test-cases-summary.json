@@ -1,6 +1,35 @@
 {
-  "artifactId" : "global-document-verification",
-  "status" : "TEST_API_UNAVAILABLE",
-  "message" : "Test-spec API returned HTTP 413",
-  "generatedAt" : "2026-12-02T09:57:11.669304974Z"
+  "artifactId": "global-document-verification",
+  "status": "IMPLEMENTED",
+  "message": "Automated tests live in src/test/java and run with mvn test; the Postman collection in testing/postman covers the same calls.",
+  "suites": [
+    {
+      "name": "ProxyEndToEndTest",
+      "covers": "whole service against a stand-in Equifax: token, pass-through, errors, audit, idempotency, actuator, CORS"
+    },
+    {
+      "name": "ScopeEnforcementTest",
+      "covers": "api.read versus api.write"
+    },
+    {
+      "name": "RateLimitEndToEndTest",
+      "covers": "429 and Retry-After"
+    },
+    {
+      "name": "EquifaxClientTest / EquifaxTokenProviderTest / EquifaxProxyTest",
+      "covers": "upstream calls, token cache and refresh, 401 retry, timeouts"
+    },
+    {
+      "name": "IdempotencyStoreTest / RateLimitFilterTest / AuditRecorderTest",
+      "covers": "idempotency, limits, audit writing"
+    },
+    {
+      "name": "GlobalExceptionHandlerTest / SensitiveDataMaskerTest / GeneratedRequestValidatorTest",
+      "covers": "error mapping, masking of personal data, request validation"
+    },
+    {
+      "name": "ModelClassesTest",
+      "covers": "every generated model: properties, equality, JSON round trip"
+    }
+  ]
 }

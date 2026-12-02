@@ -66,7 +66,7 @@ Request an access token using the client credentials flow:
 
 ```bash
 curl -X POST http://localhost:8080/oauth2/token \
-  -u generated-service-client:change-me \
+  -u generated-service-client:"$APP_SECURITY_OAUTH2_CLIENT_SECRET" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=client_credentials&scope=api.read api.write"
 ```
@@ -204,7 +204,7 @@ Tokens and secrets are never written to logs.
 | `app.security.oauth2.issuer-uri` | `APP_SECURITY_OAUTH2_ISSUER_URI` | `http://localhost:8080` |
 | `app.security.oauth2.audience` | `APP_SECURITY_OAUTH2_AUDIENCE` | `global-document-verification` |
 | `app.security.oauth2.client-id` | `APP_SECURITY_OAUTH2_CLIENT_ID` | `generated-service-client` |
-| `app.security.oauth2.client-secret` | `APP_SECURITY_OAUTH2_CLIENT_SECRET` | `change-me` |
+| `app.security.oauth2.client-secret` | `APP_SECURITY_OAUTH2_CLIENT_SECRET` | none, required |
 | `app.security.oauth2.default-scopes` | `APP_SECURITY_OAUTH2_DEFAULT_SCOPES` | `api.read,api.write` |
 | `app.security.oauth2.token-ttl-seconds` | `APP_SECURITY_OAUTH2_TOKEN_TTL_SECONDS` | `3600` |
 | `app.security.oauth2.key-strategy` | `APP_SECURITY_OAUTH2_KEY_STRATEGY` | `GENERATED_ON_STARTUP` |

@@ -16,10 +16,12 @@ public class ValidationProperties {
 
     private boolean enabled = false;
 
+    /** Tells whether enabled. */
     public boolean isEnabled() {
         return enabled;
     }
 
+    /** Sets the enabled. */
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }

@@ -11,10 +11,12 @@ public class DocVerifyTokenRequestDocument extends DocVerifyTokenRequest {
     @Id
     private String id;
 
+    /** Returns the id. */
     public String getId() {
         return id;
     }
 
+    /** Sets the id. */
     public void setId(String id) {
         this.id = id;
     }

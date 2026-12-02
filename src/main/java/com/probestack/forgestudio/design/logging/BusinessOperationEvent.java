@@ -21,50 +21,62 @@ public class BusinessOperationEvent {
     private String errorCode;
     private String errorMessage;
 
+    /** Builder. */
     public static Builder builder() {
         return new Builder();
     }
 
+    /** Returns the operation. */
     public String getOperation() {
         return operation;
     }
 
+    /** Returns the resource. */
     public String getResource() {
         return resource;
     }
 
+    /** Returns the action. */
     public String getAction() {
         return action;
     }
 
+    /** Returns the status. */
     public String getStatus() {
         return status;
     }
 
+    /** Returns the repository. */
     public String getRepository() {
         return repository;
     }
 
+    /** Returns the collection. */
     public String getCollection() {
         return collection;
     }
 
+    /** Returns the document id. */
     public String getDocumentId() {
         return documentId;
     }
 
+    /** Returns the record count. */
     public Integer getRecordCount() {
         return recordCount;
     }
 
+    /** Returns the duration ms. */
     public Long getDurationMs() {
         return durationMs;
     }
 
+    /** Returns the error code. */
     public String getErrorCode() {
         return errorCode;
     }
 
+    /** Returns the error message. */
     public String getErrorMessage() {
         return errorMessage;
     }

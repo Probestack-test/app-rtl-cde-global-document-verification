@@ -22,6 +22,7 @@ import org.springframework.web.filter.CorsFilter;
 @Configuration
 public class CorsConfig {
 
+    /** Cors filter. */
     @Bean
     public FilterRegistrationBean<CorsFilter> corsFilter(
             @Value("${cors.allowed-origins:}") String allowedOrigins) {

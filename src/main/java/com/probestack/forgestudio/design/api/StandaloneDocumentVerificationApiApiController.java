@@ -25,12 +25,14 @@ public class StandaloneDocumentVerificationApiApiController implements Standalon
 
     private final GeneratedRequestValidator generatedRequestValidator;
 
+    /** Creates the standalone document verification api api controller. */
     @Autowired()
     public StandaloneDocumentVerificationApiApiController(StandaloneDocumentVerificationApiService standaloneDocumentVerificationApiService, GeneratedRequestValidator generatedRequestValidator) {
         this.standaloneDocumentVerificationApiService = standaloneDocumentVerificationApiService;
         this.generatedRequestValidator = generatedRequestValidator;
     }
 
+    /** Standalone document verification api. */
     @Override()
     public ResponseEntity<StandaloneDocVerifyResponse> standaloneDocumentVerificationAPI(String efxClientCorrelationId, @RequestBody() StandaloneDocVerifyRequest standaloneDocVerifyRequest) {
         log.info("Processing standaloneDocumentVerificationAPI request");

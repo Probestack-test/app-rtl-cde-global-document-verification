@@ -32,6 +32,7 @@ public class ApiException extends RuntimeException {
         this.systemMessage = systemMessage;
     }
 
+    /** Of. */
     public static ApiException of(
             HttpStatus status,
             String code,
@@ -41,26 +42,32 @@ public class ApiException extends RuntimeException {
         return new ApiException(status, code, userMessage, systemMessage);
     }
 
+    /** Bad request. */
     public static ApiException badRequest(String userMessage, String systemMessage) {
         return of(HttpStatus.BAD_REQUEST, BAD_REQUEST, userMessage, systemMessage);
     }
 
+    /** Business error. */
     public static ApiException businessError(String code, String userMessage, String systemMessage) {
         return of(HttpStatus.UNPROCESSABLE_ENTITY, code, userMessage, systemMessage);
     }
 
+    /** Conflict. */
     public static ApiException conflict(String userMessage, String systemMessage) {
         return of(HttpStatus.CONFLICT, CONFLICT, userMessage, systemMessage);
     }
 
+    /** Database error. */
     public static ApiException databaseError(String systemMessage) {
         return of(HttpStatus.INTERNAL_SERVER_ERROR, DATABASE_ERROR, "Database operation failed", systemMessage);
     }
 
+    /** Internal error. */
     public static ApiException internalError(String systemMessage) {
         return of(HttpStatus.INTERNAL_SERVER_ERROR, INTERNAL_ERROR, "Unexpected service error", systemMessage);
     }
 
+    /** Not found. */
     public static ApiException notFound(String resource, Object id) {
         return of(
                 HttpStatus.NOT_FOUND,
@@ -70,6 +77,7 @@ public class ApiException extends RuntimeException {
         );
     }
 
+    /** Not implemented. */
     public static ApiException notImplemented(String systemMessage) {
         return of(
                 HttpStatus.NOT_IMPLEMENTED,
@@ -79,18 +87,22 @@ public class ApiException extends RuntimeException {
         );
     }
 
+    /** Returns the status. */
     public HttpStatus getStatus() {
         return status;
     }
 
+    /** Returns the code. */
     public String getCode() {
         return code;
     }
 
+    /** Returns the user message. */
     public String getUserMessage() {
         return userMessage;
     }
 
+    /** Returns the system message. */
     public String getSystemMessage() {
         return systemMessage;
     }

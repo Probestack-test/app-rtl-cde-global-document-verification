@@ -24,12 +24,14 @@ public class DocumentVerificationImagesApiController implements DocumentVerifica
 
     private final GeneratedRequestValidator generatedRequestValidator;
 
+    /** Creates the document verification images api controller. */
     @Autowired()
     public DocumentVerificationImagesApiController(DocumentVerificationImagesService documentVerificationImagesService, GeneratedRequestValidator generatedRequestValidator) {
         this.documentVerificationImagesService = documentVerificationImagesService;
         this.generatedRequestValidator = generatedRequestValidator;
     }
 
+    /** Document verification images. */
     @Override()
     public ResponseEntity<org.springframework.core.io.Resource> documentVerificationImages(String efxClientCorrelationId, @RequestBody() DocVerifyImageRequest docVerifyImageRequest) {
         log.info("Processing documentVerificationImages request");

@@ -45,130 +45,162 @@ public class LoggingProperties {
         CONSOLE_AND_FILE
     }
 
+    /** Tells whether enabled. */
     public boolean isEnabled() {
         return enabled;
     }
 
+    /** Sets the enabled. */
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }
 
+    /** Returns the provider. */
     public Provider getProvider() {
         return provider;
     }
 
+    /** Sets the provider. */
     public void setProvider(Provider provider) {
         this.provider = provider;
     }
 
+    /** Tells whether structured. */
     public boolean isStructured() {
         return structured;
     }
 
+    /** Sets the structured. */
     public void setStructured(boolean structured) {
         this.structured = structured;
     }
 
+    /** Returns the destination. */
     public Destination getDestination() {
         return destination;
     }
 
+    /** Sets the destination. */
     public void setDestination(Destination destination) {
         this.destination = destination;
     }
 
+    /** Returns the service name. */
     public String getServiceName() {
         return serviceName;
     }
 
+    /** Sets the service name. */
     public void setServiceName(String serviceName) {
         this.serviceName = serviceName;
     }
 
+    /** Returns the service version. */
     public String getServiceVersion() {
         return serviceVersion;
     }
 
+    /** Sets the service version. */
     public void setServiceVersion(String serviceVersion) {
         this.serviceVersion = serviceVersion;
     }
 
+    /** Returns the environment. */
     public String getEnvironment() {
         return environment;
     }
 
+    /** Sets the environment. */
     public void setEnvironment(String environment) {
         this.environment = environment;
     }
 
+    /** Returns the correlation header. */
     public String getCorrelationHeader() {
         return correlationHeader;
     }
 
+    /** Sets the correlation header. */
     public void setCorrelationHeader(String correlationHeader) {
         this.correlationHeader = correlationHeader;
     }
 
+    /** Returns the max body size bytes. */
     public int getMaxBodySizeBytes() {
         return maxBodySizeBytes;
     }
 
+    /** Sets the max body size bytes. */
     public void setMaxBodySizeBytes(int maxBodySizeBytes) {
         this.maxBodySizeBytes = maxBodySizeBytes;
     }
 
+    /** Returns the request. */
     public Request getRequest() {
         return request;
     }
 
+    /** Sets the request. */
     public void setRequest(Request request) {
         this.request = request;
     }
 
+    /** Returns the response. */
     public Response getResponse() {
         return response;
     }
 
+    /** Sets the response. */
     public void setResponse(Response response) {
         this.response = response;
     }
 
+    /** Returns the headers. */
     public Headers getHeaders() {
         return headers;
     }
 
+    /** Sets the headers. */
     public void setHeaders(Headers headers) {
         this.headers = headers;
     }
 
+    /** Returns the masking. */
     public Masking getMasking() {
         return masking;
     }
 
+    /** Sets the masking. */
     public void setMasking(Masking masking) {
         this.masking = masking;
     }
 
+    /** Returns the business. */
     public Business getBusiness() {
         return business;
     }
 
+    /** Sets the business. */
     public void setBusiness(Business business) {
         this.business = business;
     }
 
+    /** Returns the file. */
     public File getFile() {
         return file;
     }
 
+    /** Sets the file. */
     public void setFile(File file) {
         this.file = file;
     }
 
+    /** Tells whether file logging enabled. */
     public boolean isFileLoggingEnabled() {
         return destination == Destination.FILE || destination == Destination.CONSOLE_AND_FILE;
     }
 
+    /** Tells whether console logging enabled. */
     public boolean isConsoleLoggingEnabled() {
         return destination == Destination.CONSOLE || destination == Destination.CONSOLE_AND_FILE;
     }
@@ -280,7 +312,14 @@ public class LoggingProperties {
                 "apikey",
                 "api-key",
                 "clientsecret",
-                "client-secret"
+                "client-secret",
+                "phone",
+                "email",
+                "ssn",
+                "consumerid",
+                "documentfront",
+                "documentback",
+                "selfieimage"
         ));
 
         public boolean isEnabled() {

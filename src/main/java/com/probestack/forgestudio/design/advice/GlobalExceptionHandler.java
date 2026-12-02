@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -19,8 +20,6 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
 
 /**
  * Centralized generated API exception mapper.
@@ -40,6 +39,7 @@ public class GlobalExceptionHandler {
     @Value("${app.exception.include-correlation-id:true}")
     private boolean includeCorrelationId;
 
+    /** Handles api exception and builds the error response. */
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiError> handleApiException(ApiException exception, HttpServletRequest request) {
         return build(
@@ -52,6 +52,7 @@ public class GlobalExceptionHandler {
         );
     }
 
+    /** Handles generated validation and builds the error response. */
     @ExceptionHandler(GeneratedValidationException.class)
     public ResponseEntity<ApiError> handleGeneratedValidation(
             GeneratedValidationException exception,
@@ -67,6 +68,7 @@ public class GlobalExceptionHandler {
         );
     }
 
+    /** Handles bean validation and builds the error response. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleBeanValidation(
             MethodArgumentNotValidException exception,
@@ -76,6 +78,7 @@ public class GlobalExceptionHandler {
                 exception.getMessage(), exception, request);
     }
 
+    /** Handles constraint violation and builds the error response. */
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ApiError> handleConstraintViolation(
             ConstraintViolationException exception,
@@ -85,6 +88,7 @@ public class GlobalExceptionHandler {
                 exception.getMessage(), exception, request);
     }
 
+    /** Handles type mismatch and builds the error response. */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiError> handleTypeMismatch(
             MethodArgumentTypeMismatchException exception,
@@ -97,6 +101,7 @@ public class GlobalExceptionHandler {
                 request);
     }
 
+    /** Handles missing parameter and builds the error response. */
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<ApiError> handleMissingParameter(
             MissingServletRequestParameterException exception,
@@ -109,6 +114,20 @@ public class GlobalExceptionHandler {
                 request);
     }
 
+    /** Handles missing header and builds the error response. */
+    @ExceptionHandler(MissingRequestHeaderException.class)
+    public ResponseEntity<ApiError> handleMissingHeader(
+            MissingRequestHeaderException exception,
+            HttpServletRequest request
+    ) {
+        return build(HttpStatus.BAD_REQUEST, "missing_request_header",
+                "Missing request header",
+                "Required header '" + exception.getHeaderName() + "' is not present",
+                exception,
+                request);
+    }
+
+    /** Handles unreadable body and builds the error response. */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> handleUnreadableBody(
             HttpMessageNotReadableException exception,
@@ -118,12 +137,14 @@ public class GlobalExceptionHandler {
                 "Request body is invalid", exception.getMessage(), exception, request);
     }
 
+    /** Handles not found and builds the error response. */
     @ExceptionHandler({NoHandlerFoundException.class, NoResourceFoundException.class})
     public ResponseEntity<ApiError> handleNotFound(Exception exception, HttpServletRequest request) {
         return build(HttpStatus.NOT_FOUND, ApiException.RESOURCE_NOT_FOUND,
                 "Requested resource was not found", exception.getMessage(), exception, request);
     }
 
+    /** Handles response status and builds the error response. */
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ApiError> handleResponseStatus(
             ResponseStatusException exception,
@@ -141,6 +162,7 @@ public class GlobalExceptionHandler {
     // depend on a dependency that choice might not bring onto the classpath. Persistence failures
     // still get a proper 500 via the generic handler below.
 
+    /** Handles generic and builds the error response. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleGeneric(Exception exception, HttpServletRequest request) {
         return build(HttpStatus.INTERNAL_SERVER_ERROR, ApiException.INTERNAL_ERROR,
@@ -179,9 +201,11 @@ public class GlobalExceptionHandler {
     }
 
     private String stacktrace(Exception exception) {
-        StringWriter writer = new StringWriter();
-        exception.printStackTrace(new PrintWriter(writer));
-        return writer.toString();
+        StringBuilder trace = new StringBuilder(exception.toString());
+        for (StackTraceElement element : exception.getStackTrace()) {
+            trace.append("\n\tat ").append(element);
+        }
+        return trace.toString();
     }
 
     private String safe(String value) {

@@ -34,7 +34,10 @@ jobs:
 
       - name: Run tests
         run: mvn test -B
-        continue-on-error: true
+
+      - name: Dependency vulnerability scan (OWASP Dependency-Check)
+        # CR_MICROSERVICE_SEC_008: the build fails on any dependency with a HIGH vulnerability (CVSS 7 or more)
+        run: mvn -B org.owasp:dependency-check-maven:12.1.0:check -DfailBuildOnCVSS=7 -DnvdApiKey=${{ secrets.NVD_API_KEY }}
 
       - name: Package application
         run: mvn package -DskipTests -B

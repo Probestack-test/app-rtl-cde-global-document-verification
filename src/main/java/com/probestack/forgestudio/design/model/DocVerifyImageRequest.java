@@ -44,16 +44,19 @@ import jakarta.annotation.Generated;
       this.value = value;
     }
 
+    /** Returns the value. */
     @JsonValue
     public String getValue() {
       return value;
     }
 
+    /** To string. */
     @Override
     public String toString() {
       return String.valueOf(value);
     }
 
+    /** From value. */
     @JsonCreator
     public static ImageTypeEnum fromValue(String value) {
       for (ImageTypeEnum b : ImageTypeEnum.values()) {
@@ -170,7 +173,7 @@ import jakarta.annotation.Generated;
    * Type of image the request is trying to retrieve
    * @return imageType
   */
-  @NotNull @Size(max = 16)   @Schema(name = "imageType", example = "front", description = "Type of image the request is trying to retrieve", requiredMode = Schema.RequiredMode.REQUIRED)
+  @NotNull   @Schema(name = "imageType", example = "front", description = "Type of image the request is trying to retrieve", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("imageType")
   public ImageTypeEnum getImageType() {
     return imageType;

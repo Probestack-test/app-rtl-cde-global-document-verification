@@ -28,6 +28,7 @@ public class SensitiveDataMasker {
     private final LoggingProperties properties;
     private final ObjectMapper objectMapper;
 
+    /** Creates the sensitive data masker. */
     public SensitiveDataMasker(LoggingProperties properties, ObjectMapper objectMapper) {
         this.properties = properties;
         this.objectMapper = objectMapper;

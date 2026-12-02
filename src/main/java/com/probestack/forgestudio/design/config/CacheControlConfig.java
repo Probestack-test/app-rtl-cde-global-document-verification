@@ -18,6 +18,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Configuration
 public class CacheControlConfig {
 
+    /** Cache control filter. */
     @Bean
     public FilterRegistrationBean<OncePerRequestFilter> cacheControlFilter() {
         OncePerRequestFilter filter = new OncePerRequestFilter() {

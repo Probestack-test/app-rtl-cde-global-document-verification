@@ -25,12 +25,14 @@ public class DocumentVerificationStatusApiController implements DocumentVerifica
 
     private final GeneratedRequestValidator generatedRequestValidator;
 
+    /** Creates the document verification status api controller. */
     @Autowired()
     public DocumentVerificationStatusApiController(DocumentVerificationStatusService documentVerificationStatusService, GeneratedRequestValidator generatedRequestValidator) {
         this.documentVerificationStatusService = documentVerificationStatusService;
         this.generatedRequestValidator = generatedRequestValidator;
     }
 
+    /** Document verification status. */
     @Override()
     public ResponseEntity<DocumentVerificationStatus200Response> documentVerificationStatus(String efxClientCorrelationId, @RequestBody() DocVerifyStatusRequest docVerifyStatusRequest) {
         log.info("Processing documentVerificationStatus request");

@@ -1,0 +1,5 @@
+# Owners of this repository. Change requests and security reports go to the squad below.
+squad: document-verification
+organization: Probestack-test
+service: global-document-verification
+contact: document-verification@probestack.example
