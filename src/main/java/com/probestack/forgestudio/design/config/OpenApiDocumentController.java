@@ -1,11 +1,16 @@
 package com.probestack.forgestudio.design.config;
 
+import io.swagger.v3.oas.annotations.Hidden;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Serves the versioned OpenAPI document of the service under {@code /openapi}. */
+/**
+ * Serves the versioned OpenAPI document of the service under {@code /openapi}. Kept out of the API reference itself:
+ * it is the file the reference describes.
+ */
+@Hidden
 @RestController
 public class OpenApiDocumentController {
 

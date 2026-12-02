@@ -79,7 +79,10 @@ public class SecurityConfig {
             "/swagger-ui.html",
             "/swagger-ui/**",
             "/v3/api-docs/**",
-            "/openapi/**"
+            "/openapi/**",
+            "/forgecatalog-ui/**",
+            "/forgecatalog-ui-v2/**",
+            "/forgecatalog-ui-v3/**"
     };
 
     /**

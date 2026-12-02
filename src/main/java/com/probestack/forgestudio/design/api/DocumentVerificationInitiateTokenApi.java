@@ -95,7 +95,7 @@ public interface DocumentVerificationInitiateTokenApi {
             })
         },
         security = {
-            @SecurityRequirement(name = "OAuth_2.0", scopes={ "scopes: https://api.equifax.com/business/doc-verification" })
+            @SecurityRequirement(name = "OAuth_2.0", scopes={ "api.write" })
         }
     )
     @RequestMapping(

@@ -378,4 +378,45 @@ class ProxyEndToEndTest extends AbstractServiceTest {
         assertEquals("{\"result\":{\"token\":\"abc\"}}", new String(answer.getBody(), StandardCharsets.UTF_8));
         assertEquals(API + "/initiate-token", provider.received().get(0).path());
     }
+
+    /** Whether the answer is the API reference page (followed) or a redirect to it. */
+    private static boolean isApiReference(ResponseEntity<String> answer) {
+        if (answer.getStatusCode().is3xxRedirection()) {
+            return String.valueOf(answer.getHeaders().getLocation()).contains("forgecatalog-ui");
+        }
+        return answer.getStatusCode().is2xxSuccessful() && answer.getBody().contains("Global Document Verification");
+    }
+
+    @Test
+    void theHomePageAndTheDefaultSwaggerPageOpenTheApiReference() {
+        assertTrue(isApiReference(rest.getForEntity("/", String.class)));
+        assertTrue(isApiReference(rest.getForEntity("/swagger-ui/index.html", String.class)));
+    }
+
+    @Test
+    void allThreeApiReferencePagesAreServedForThisService() {
+        for (String page : new String[] {"/forgecatalog-ui/index.html", "/forgecatalog-ui-v2/index.html", "/forgecatalog-ui-v3/index.html"}) {
+            ResponseEntity<String> answer = rest.getForEntity(page, String.class);
+
+            assertEquals(200, answer.getStatusCode().value(), page);
+            assertTrue(answer.getBody().contains("Global Document Verification"), page);
+            assertFalse(answer.getBody().contains("Blast Radius"), page);
+        }
+    }
+
+    @Test
+    void theSwaggerFilesThatTheReferencePageLoadsAreStillThere() {
+        assertEquals(200, rest.getForEntity("/swagger-ui/swagger-ui.css", String.class).getStatusCode().value());
+        assertEquals(200, rest.getForEntity("/swagger-ui/swagger-ui-bundle.js", String.class).getStatusCode().value());
+    }
+
+    @Test
+    void theDocumentTheReferencePagesReadDeclaresTheOauth2ScopesOfEveryOperation() {
+        String document = rest.getForObject("/v3/api-docs", String.class);
+
+        assertTrue(document.contains("clientCredentials"));
+        assertTrue(document.contains("/oauth2/token"));
+        assertTrue(document.contains("api.read") && document.contains("api.write"));
+        assertFalse(document.contains("scopes: https://api.equifax.com"));
+    }
 }

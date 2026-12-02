@@ -115,7 +115,7 @@ public interface DocumentVerificationImagesApi {
             })
         },
         security = {
-            @SecurityRequirement(name = "OAuth_2.0", scopes={ "scopes: https://api.equifax.com/business/document-verify" })
+            @SecurityRequirement(name = "OAuth_2.0", scopes={ "api.read" })
         }
     )
     @RequestMapping(
