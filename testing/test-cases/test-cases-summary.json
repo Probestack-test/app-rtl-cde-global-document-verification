@@ -1,0 +1,6 @@
+{
+  "artifactId" : "global-document-verification",
+  "status" : "TEST_API_UNAVAILABLE",
+  "message" : "Test-spec API returned HTTP 413",
+  "generatedAt" : "2026-12-02T09:57:11.669304974Z"
+}
