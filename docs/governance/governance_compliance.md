@@ -14,7 +14,7 @@ How this service meets each rule of the microservice governance policy, and wher
 | CR_MICROSERVICE_SEC_005 Input validation | Met | The controllers validate every request body against the generated schema constraints (`@Valid`, plus `GeneratedRequestValidator`, on by default) before the service runs. A violation is a 400 with `validation_error`. There are no query parameters. |
 | CR_MICROSERVICE_SEC_006 Rate limiting policy | Met | 120 calls per minute per consumer (`app.rate-limit.requests-per-minute`), declared in the OpenAPI document (`x-rate-limit`, a 429 response with `Retry-After`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`). `RateLimitFilterTest`, `RateLimitEndToEndTest`. |
 | CR_MICROSERVICE_SEC_007 CORS allow-list | Met | `CorsConfig` allows no origin until `CORS_ALLOWED_ORIGINS` lists them; never `*`; credentials only with an explicit list. |
-| CR_MICROSERVICE_SEC_008 Dependency scan | Met | `ci-cd.yml` runs OWASP Dependency-Check and fails the build on CVSS 7 or more. Needs the repository secret `NVD_API_KEY`. |
+| CR_MICROSERVICE_SEC_008 Dependency scan | Not met (recommended rule) | The OWASP Dependency-Check step was taken out of the pipeline: without an NVD API key it downloads 430,000 records and takes far too long. To bring it back, add a repository secret `NVD_API_KEY` and a step `mvn org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DnvdApiKey=${{ secrets.NVD_API_KEY }}`, or run it on a schedule instead of on every push. |
 
 ## Documentation
 

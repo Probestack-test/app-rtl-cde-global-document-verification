@@ -71,5 +71,4 @@ Without a reachable database the service keeps answering; only the audit records
 The audit trail is the collection `global_document_verification_audit_log` of the database `global_document_verification`
 (change it with `MONGODB_DATABASE`).
 
-The build runs `mvn test` and an OWASP Dependency-Check scan that fails on any HIGH vulnerability. Add the secret
-`NVD_API_KEY` to the GitHub repository for the scan.
+The build runs `mvn test`.
