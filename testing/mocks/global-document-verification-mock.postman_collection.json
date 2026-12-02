@@ -1,0 +1,203 @@
+{
+  "info" : {
+    "name" : "global-document-verification Mock Test Collection",
+    "description" : "Generated from ForgeSphere mock endpoint definitions.",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable" : [ {
+    "key" : "mockBaseUrl",
+    "value" : "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-d5c90b5a"
+  }, {
+    "key" : "userEmail",
+    "value" : ""
+  }, {
+    "key" : "id",
+    "value" : "sample-id"
+  } ],
+  "item" : [ {
+    "name" : "POST /initiate",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/initiate"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"tenantId\":\"Equifax\",\"applicationId\":\"Equifax\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"identity\":{\"contact\":{\"countryCode\":1,\"phone\":1231231234}}}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"2fdkjs543-asdf23wdfs-asdf2\",\"result\":{\"message\":\"DELIVERED\"}}"
+    } ]
+  }, {
+    "name" : "POST /status",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/status"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"tenantId\":\"equfiaxTest\",\"applicationId\":\"rome\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"re555-899-aeb0373-54kgfgk\"}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"details\":[{\"key\":\"deviceTrust\",\"value\":\"Y\"},{\"key\":\"deviceTrustReason\",\"value\":\"DeviceLowRisk\"},{\"key\":\"documentVerificationTrust\",\"value\":\"Y\"},{\"key\":\"documentVerificationTrustReasons\",\"value\":\"docFrontBackMatch,faceMatch,faceMatchHighConfidence,livenessLive\"},{\"key\":\"documentFrontScanReasons\",\"value\":\"\"},{\"key\":\"documentFrontScan\",\"value\":\"Y\"},{\"key\":\"documentBackScanReasons\",\"value\":\"\"},{\"key\":\"documentBackScan\",\"value\":\"Y\"},{\"key\":\"faceScan\",\"value\":\"Y\"},{\"key\":\"faceScanReasons\",\"value\":\"\"}],\"documentDetails\":{\"identifyingNumber\":123456789,\"issuer\":\"GA\",\"issuedDate\":\"12/01/2016\",\"expirationDate\":\"12/01/2020\",\"firstname\":\"driveFirstName\",\"lastname\":\"driverLastName\",\"addressLine1\":\"123 Main St\",\"city\":\"Atlanta\",\"state\":\"GA\",\"zip\":30005,\"dob\":\"12/02/2000\",\"sex\":\"F\",\"eyeColor\":\"BLUE\",\"height\":510,\"weight\":135,\"endorsements\":\"xx\",\"restrictions\":\"xx\"}}"
+    } ]
+  }, {
+    "name" : "POST /image-requests",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/image-requests"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"tenantId\":\"equfiaxTest\",\"applicationId\":\"rome\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"re555-899-aeb0373-54kgfgk\",\"imageType\":\"front\",\"imageOrder\":\"1\",\"imageID\":\"33c8351f-59ea-45f2-88ed-471cf665a70c\"}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "[{\"imageId\":\"33c8351f-59ea-45f2-88ed-471cf665a70c\",\"userNote\":\"Utility bill\"},{\"imageId\":\"90cd0e63-e604-42cb-8e26-71c4fd284162\",\"userNote\":\"Gas bill\"}]"
+    } ]
+  }, {
+    "name" : "POST /initiate-token",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/initiate-token"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"tenantId\":\"equfiaxTest\",\"applicationId\":\"rome\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"re555-899-aeb0373-54kgfgk\"}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"result\":{\"token\":\"a3649f1b-178a-4f5b-92e4-b0c1f14ef72f\"}}"
+    } ]
+  }, {
+    "name" : "POST /image-verification",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/image-verification"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"tenantId\":\"string\",\"applicationId\":\"string\",\"consumerId\":\"string\",\"referenceTransactionId\":\"string\",\"data\":{\"documentVerification\":{\"documentFront\":\"string\",\"documentBack\":\"string\",\"selfieImage\":\"string\"}}}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"tenantId\":\"companyCustomer\",\"applicationId\":\"demoApp\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"details\":[{\"key\":\"deviceTrust\",\"value\":\"Y\"},{\"key\":\"deviceTrustReason\",\"value\":\"DeviceLowRisk\"},{\"key\":\"documentVerificationTrust\",\"value\":\"N\"},{\"key\":\"documentVerificationTrust\",\"value\":\"N\"},{\"key\":\"documentVerificationTrustReasons\",\"value\":\"docIrregularOrTampered,faceNoMatch,faceMatchLowConfidence,livenessLive\"},{\"key\":\"documentFrontScanReasons\",\"value\":\"\"},{\"key\":\"documentFrontScan\",\"value\":\"Y\"},{\"key\":\"documentBackScanReasons\",\"value\":\"\"},{\"key\":\"documentBackScan\",\"value\":\"Y\"},{\"key\":\"faceScan\",\"value\":\"N\"},{\"key\":\"faceScanReasons\",\"value\":\"\"}],\"documentDetails\":{\"docType\":\"1\",\"docName\":\"USA (TX) Drivers License\",\"number\":\"A32040395031\",\"issuerNumber\":\"20180626131LD0320\",\"issuer\":\"IL\",\"issueDate\":\"06/26/2018\",\"expirationDate\":\"02/01/2022\",\"firstName\":\"IDINSTATE M\",\"lastName\":\"ADAMS\",\"middleName\":\"M\",\"addressLine1\":\"1975 HEATHER DRIVE\",\"addressLine2\":\"\",\"city\":\"AURORA\",\"stateCode\":\"IL\",\"zipCode\":\"605060000\",\"dateOfBirth\":\"02/01/1995\",\"sex\":\"F\",\"eyeColor\":\"BLU\",\"height\":\"063 IN\",\"weight\":\"135\",\"endorsements\":\"D\",\"restrictions\":\"\",\"phoneCode\":\"\",\"phoneNumber\":\"\",\"requestedDate\":\"\",\"submittedDate\":\"02/14/2023 12:54:18\"}}"
+    } ]
+  } ]
+}
