@@ -1,0 +1,853 @@
+{
+  "info" : {
+    "_postman_id" : "9a52f8d8-25c7-4887-8e40-1ef39041502b",
+    "name" : "Global Document Verification",
+    "description" : "Generated Postman collection for global-document-verification",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable" : [ {
+    "key" : "baseUrl",
+    "value" : "http://localhost:8080",
+    "type" : "string"
+  }, {
+    "key" : "bearerToken",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "resourceId",
+    "value" : "sample-id",
+    "type" : "string"
+  }, {
+    "key" : "clientId",
+    "value" : "generated-service-client",
+    "type" : "string"
+  }, {
+    "key" : "clientSecret",
+    "value" : "change-me",
+    "type" : "string"
+  }, {
+    "key" : "scope",
+    "value" : "api.read api.write",
+    "type" : "string"
+  } ],
+  "item" : [ {
+    "name" : "Health",
+    "item" : [ {
+      "name" : "Health",
+      "request" : {
+        "auth" : {
+          "type" : "noauth"
+        },
+        "method" : "GET",
+        "header" : [ {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/actuator/health",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "actuator", "health" ]
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "auth" : {
+            "type" : "noauth"
+          },
+          "method" : "GET",
+          "header" : [ {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/actuator/health",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "actuator", "health" ]
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"status\" : \"UP\"\n}"
+      } ]
+    }, {
+      "name" : "Liveness",
+      "request" : {
+        "auth" : {
+          "type" : "noauth"
+        },
+        "method" : "GET",
+        "header" : [ {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/actuator/health/liveness",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "actuator", "health", "liveness" ]
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "auth" : {
+            "type" : "noauth"
+          },
+          "method" : "GET",
+          "header" : [ {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/actuator/health/liveness",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "actuator", "health", "liveness" ]
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"status\" : \"UP\"\n}"
+      } ]
+    }, {
+      "name" : "Readiness",
+      "request" : {
+        "auth" : {
+          "type" : "noauth"
+        },
+        "method" : "GET",
+        "header" : [ {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/actuator/health/readiness",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "actuator", "health", "readiness" ]
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "auth" : {
+            "type" : "noauth"
+          },
+          "method" : "GET",
+          "header" : [ {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/actuator/health/readiness",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "actuator", "health", "readiness" ]
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"status\" : \"UP\"\n}"
+      } ]
+    }, {
+      "name" : "Metrics",
+      "request" : {
+        "auth" : {
+          "type" : "noauth"
+        },
+        "method" : "GET",
+        "header" : [ {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/actuator/metrics",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "actuator", "metrics" ]
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "auth" : {
+            "type" : "noauth"
+          },
+          "method" : "GET",
+          "header" : [ {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/actuator/metrics",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "actuator", "metrics" ]
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"status\" : \"UP\"\n}"
+      } ]
+    }, {
+      "name" : "Prometheus",
+      "request" : {
+        "auth" : {
+          "type" : "noauth"
+        },
+        "method" : "GET",
+        "header" : [ {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/actuator/prometheus",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "actuator", "prometheus" ]
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "auth" : {
+            "type" : "noauth"
+          },
+          "method" : "GET",
+          "header" : [ {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/actuator/prometheus",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "actuator", "prometheus" ]
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"status\" : \"UP\"\n}"
+      } ]
+    } ]
+  }, {
+    "name" : "Security",
+    "item" : [ {
+      "name" : "Get OAuth2 Token",
+      "request" : {
+        "auth" : {
+          "type" : "basic",
+          "basic" : [ {
+            "key" : "username",
+            "value" : "{{clientId}}",
+            "type" : "string"
+          }, {
+            "key" : "password",
+            "value" : "{{clientSecret}}",
+            "type" : "string"
+          } ]
+        },
+        "method" : "POST",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/x-www-form-urlencoded"
+        }, {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "body" : {
+          "mode" : "urlencoded",
+          "urlencoded" : [ {
+            "key" : "grant_type",
+            "value" : "client_credentials",
+            "type" : "text"
+          }, {
+            "key" : "scope",
+            "value" : "{{scope}}",
+            "type" : "text"
+          } ]
+        },
+        "url" : {
+          "raw" : "{{baseUrl}}/oauth2/token",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "oauth2", "token" ]
+        }
+      },
+      "event" : [ {
+        "listen" : "test",
+        "script" : {
+          "type" : "text/javascript",
+          "exec" : [ "const json = pm.response.json();", "if (json.access_token) {", "  pm.collectionVariables.set(\"bearerToken\", json.access_token);", "}" ]
+        }
+      } ]
+    } ]
+  }, {
+    "name" : "Document Verification initiate",
+    "item" : [ {
+      "name" : "Document verification initiate",
+      "request" : {
+        "method" : "POST",
+        "header" : [ {
+          "key" : "Authorization",
+          "value" : "Bearer {{bearerToken}}"
+        }, {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        }, {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/initiate",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "initiate" ]
+        },
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"tenantId\" : \"Equifax\",\n  \"applicationId\" : \"Equifax\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"fdkjs543-asdf23wdfs-asdf2\",\n  \"identity\" : {\n    \"contact\" : {\n      \"phone\" : 1231231234,\n      \"countryCode\" : 1\n    }\n  }\n}",
+          "options" : {
+            "raw" : {
+              "language" : "json"
+            }
+          }
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/initiate",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "initiate" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"Equifax\",\n  \"applicationId\" : \"Equifax\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"fdkjs543-asdf23wdfs-asdf2\",\n  \"identity\" : {\n    \"contact\" : {\n      \"phone\" : 1231231234,\n      \"countryCode\" : 1\n    }\n  }\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"fdkjs543-asdf23wdfs-asdf23\",\n  \"result\" : {\n    \"message\" : \"DELIVERED\"\n  }\n}"
+      }, {
+        "name" : "Bad Request",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/initiate",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "initiate" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"Equifax\",\n  \"applicationId\" : \"Equifax\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"fdkjs543-asdf23wdfs-asdf2\",\n  \"identity\" : {\n    \"contact\" : {\n      \"phone\" : 1231231234,\n      \"countryCode\" : 1\n    }\n  }\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "Bad Request",
+        "code" : 400,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"timestamp\" : \"2026-12-02T09:57:10.281407860Z\",\n  \"status\" : 400,\n  \"code\" : \"request_failed\",\n  \"userMessage\" : \"Request failed\",\n  \"systemMessage\" : \"Sample error for documentation purposes\",\n  \"path\" : \"{{baseUrl}}\",\n  \"correlationId\" : \"sample-correlation-id\"\n}"
+      } ]
+    } ]
+  }, {
+    "name" : "Document Verification Status",
+    "item" : [ {
+      "name" : "Document verification status",
+      "request" : {
+        "method" : "POST",
+        "header" : [ {
+          "key" : "Authorization",
+          "value" : "Bearer {{bearerToken}}"
+        }, {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        }, {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/status",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "status" ]
+        },
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\"\n}",
+          "options" : {
+            "raw" : {
+              "language" : "json"
+            }
+          }
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/status",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "status" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\"\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "\"sample-value\""
+      }, {
+        "name" : "Bad Request",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/status",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "status" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\"\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "Bad Request",
+        "code" : 400,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"timestamp\" : \"2026-12-02T09:57:10.281970159Z\",\n  \"status\" : 400,\n  \"code\" : \"request_failed\",\n  \"userMessage\" : \"Request failed\",\n  \"systemMessage\" : \"Sample error for documentation purposes\",\n  \"path\" : \"{{baseUrl}}\",\n  \"correlationId\" : \"sample-correlation-id\"\n}"
+      } ]
+    } ]
+  }, {
+    "name" : "Document Verification Images",
+    "item" : [ {
+      "name" : "Document verification Images",
+      "request" : {
+        "method" : "POST",
+        "header" : [ {
+          "key" : "Authorization",
+          "value" : "Bearer {{bearerToken}}"
+        }, {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        }, {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/image-requests",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "image-requests" ]
+        },
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\",\n  \"imageType\" : \"front\",\n  \"imageOrder\" : \"1\",\n  \"imageID\" : \"33c8351f-59ea-45f2-88ed-471cf665a70c\"\n}",
+          "options" : {
+            "raw" : {
+              "language" : "json"
+            }
+          }
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/image-requests",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "image-requests" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\",\n  \"imageType\" : \"front\",\n  \"imageOrder\" : \"1\",\n  \"imageID\" : \"33c8351f-59ea-45f2-88ed-471cf665a70c\"\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "\"sample-value\""
+      }, {
+        "name" : "Bad Request",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/image-requests",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "image-requests" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\",\n  \"imageType\" : \"front\",\n  \"imageOrder\" : \"1\",\n  \"imageID\" : \"33c8351f-59ea-45f2-88ed-471cf665a70c\"\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "Bad Request",
+        "code" : 400,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"timestamp\" : \"2026-12-02T09:57:10.282257703Z\",\n  \"status\" : 400,\n  \"code\" : \"request_failed\",\n  \"userMessage\" : \"Request failed\",\n  \"systemMessage\" : \"Sample error for documentation purposes\",\n  \"path\" : \"{{baseUrl}}\",\n  \"correlationId\" : \"sample-correlation-id\"\n}"
+      } ]
+    } ]
+  }, {
+    "name" : "Document Verification initiate token",
+    "item" : [ {
+      "name" : "Document verification initiate token",
+      "request" : {
+        "method" : "POST",
+        "header" : [ {
+          "key" : "Authorization",
+          "value" : "Bearer {{bearerToken}}"
+        }, {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        }, {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/initiate-token",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "initiate-token" ]
+        },
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\"\n}",
+          "options" : {
+            "raw" : {
+              "language" : "json"
+            }
+          }
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/initiate-token",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "initiate-token" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\"\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"fdkjs543-asdf23wdfs-asdf23\",\n  \"result\" : {\n    \"token\" : \"a3649f1b-178a-4f5b-92e4-b0c1f14ef72f\"\n  }\n}"
+      }, {
+        "name" : "Bad Request",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/initiate-token",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "initiate-token" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"equfiaxTest\",\n  \"applicationId\" : \"rome\",\n  \"consumerId\" : \"3e14c589921981bcaeb03e29a97a1023\",\n  \"referenceTransactionId\" : \"re555-899-aeb0373-54kgfgk\"\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "Bad Request",
+        "code" : 400,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"timestamp\" : \"2026-12-02T09:57:10.282402008Z\",\n  \"status\" : 400,\n  \"code\" : \"request_failed\",\n  \"userMessage\" : \"Request failed\",\n  \"systemMessage\" : \"Sample error for documentation purposes\",\n  \"path\" : \"{{baseUrl}}\",\n  \"correlationId\" : \"sample-correlation-id\"\n}"
+      } ]
+    } ]
+  }, {
+    "name" : "Standalone Document Verification API",
+    "item" : [ {
+      "name" : "Standalone Document Verification API",
+      "request" : {
+        "method" : "POST",
+        "header" : [ {
+          "key" : "Authorization",
+          "value" : "Bearer {{bearerToken}}"
+        }, {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        }, {
+          "key" : "Accept",
+          "value" : "application/json"
+        } ],
+        "url" : {
+          "raw" : "{{baseUrl}}/image-verification",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "image-verification" ]
+        },
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"tenantId\" : \"tenantId\",\n  \"applicationId\" : \"applicationId\",\n  \"consumerId\" : \"consumerId\",\n  \"referenceTransactionId\" : \"referenceTransactionId\",\n  \"data\" : {\n    \"documentVerification\" : {\n      \"documentBack\" : \"documentBack\",\n      \"documentFront\" : \"documentFront\",\n      \"selfieImage\" : \"selfieImage\"\n    }\n  }\n}",
+          "options" : {
+            "raw" : {
+              "language" : "json"
+            }
+          }
+        }
+      },
+      "response" : [ {
+        "name" : "OK",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/image-verification",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "image-verification" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"tenantId\",\n  \"applicationId\" : \"applicationId\",\n  \"consumerId\" : \"consumerId\",\n  \"referenceTransactionId\" : \"referenceTransactionId\",\n  \"data\" : {\n    \"documentVerification\" : {\n      \"documentBack\" : \"documentBack\",\n      \"documentFront\" : \"documentFront\",\n      \"selfieImage\" : \"selfieImage\"\n    }\n  }\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "OK",
+        "code" : 200,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"consumerId\" : \"consumerId\",\n  \"referenceTransactionId\" : \"referenceTransactionId\",\n  \"timestamp\" : \"timestamp\",\n  \"details\" : [ {\n    \"value\" : \"Y\",\n    \"key\" : \"documentTrust\"\n  }, {\n    \"value\" : \"Y\",\n    \"key\" : \"documentTrust\"\n  } ]\n}"
+      }, {
+        "name" : "Bad Request",
+        "originalRequest" : {
+          "method" : "POST",
+          "header" : [ {
+            "key" : "Authorization",
+            "value" : "Bearer {{bearerToken}}"
+          }, {
+            "key" : "Content-Type",
+            "value" : "application/json"
+          }, {
+            "key" : "Accept",
+            "value" : "application/json"
+          } ],
+          "url" : {
+            "raw" : "{{baseUrl}}/image-verification",
+            "host" : [ "{{baseUrl}}" ],
+            "path" : [ "image-verification" ]
+          },
+          "body" : {
+            "mode" : "raw",
+            "raw" : "{\n  \"tenantId\" : \"tenantId\",\n  \"applicationId\" : \"applicationId\",\n  \"consumerId\" : \"consumerId\",\n  \"referenceTransactionId\" : \"referenceTransactionId\",\n  \"data\" : {\n    \"documentVerification\" : {\n      \"documentBack\" : \"documentBack\",\n      \"documentFront\" : \"documentFront\",\n      \"selfieImage\" : \"selfieImage\"\n    }\n  }\n}",
+            "options" : {
+              "raw" : {
+                "language" : "json"
+              }
+            }
+          }
+        },
+        "status" : "Bad Request",
+        "code" : 400,
+        "_postman_previewlanguage" : "json",
+        "header" : [ {
+          "key" : "Content-Type",
+          "value" : "application/json"
+        } ],
+        "cookie" : [ ],
+        "body" : "{\n  \"timestamp\" : \"2026-12-02T09:57:10.282715622Z\",\n  \"status\" : 400,\n  \"code\" : \"request_failed\",\n  \"userMessage\" : \"Request failed\",\n  \"systemMessage\" : \"Sample error for documentation purposes\",\n  \"path\" : \"{{baseUrl}}\",\n  \"correlationId\" : \"sample-correlation-id\"\n}"
+      } ]
+    } ]
+  } ]
+}
