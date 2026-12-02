@@ -8,7 +8,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080",
+      "value": "https://global-document-verification-spipnh6wiq-uc.a.run.app",
       "type": "string"
     },
     {
@@ -28,14 +28,20 @@
     },
     {
       "key": "clientSecret",
-      "value": "",
+      "value": "docverify-demo-secret-2026",
       "type": "string",
-      "description": "Fill the current value with the secret of the service client (APP_SECURITY_OAUTH2_CLIENT_SECRET)."
+      "description": "Demo secret of the service client (APP_SECURITY_OAUTH2_CLIENT_SECRET overrides it on the service)."
     },
     {
       "key": "scope",
       "value": "api.read api.write",
       "type": "string"
+    },
+    {
+      "key": "correlationId",
+      "value": "docverify-demo-1",
+      "type": "string",
+      "description": "Sent as efx-client-correlationId on every request. Change it to follow one call in the logs."
     }
   ],
   "item": [
@@ -246,6 +252,11 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bearerToken}}",
+                "description": "Metrics need a token: run Security / Get OAuth2 Token first."
               }
             ],
             "url": {
@@ -308,7 +319,7 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "text/plain"
               }
             ],
             "url": {
@@ -459,9 +470,9 @@
                 "value": "application/json"
               },
               {
-                "key": "Idempotency-Key",
-                "value": "{{$guid}}",
-                "description": "A repeat with the same key is answered with the first answer and is not sent to Equifax again."
+                "key": "efx-client-correlationId",
+                "value": "{{correlationId}}",
+                "description": "Required on every request: the service logs it, audits it and passes it to Equifax."
               }
             ],
             "url": {
@@ -624,6 +635,11 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "efx-client-correlationId",
+                "value": "{{correlationId}}",
+                "description": "Required on every request: the service logs it, audits it and passes it to Equifax."
               }
             ],
             "url": {
@@ -776,6 +792,11 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "efx-client-correlationId",
+                "value": "{{correlationId}}",
+                "description": "Required on every request: the service logs it, audits it and passes it to Equifax."
               }
             ],
             "url": {
@@ -930,9 +951,9 @@
                 "value": "application/json"
               },
               {
-                "key": "Idempotency-Key",
-                "value": "{{$guid}}",
-                "description": "A repeat with the same key is answered with the first answer and is not sent to Equifax again."
+                "key": "efx-client-correlationId",
+                "value": "{{correlationId}}",
+                "description": "Required on every request: the service logs it, audits it and passes it to Equifax."
               }
             ],
             "url": {
@@ -1097,9 +1118,9 @@
                 "value": "application/json"
               },
               {
-                "key": "Idempotency-Key",
-                "value": "{{$guid}}",
-                "description": "A repeat with the same key is answered with the first answer and is not sent to Equifax again."
+                "key": "efx-client-correlationId",
+                "value": "{{correlationId}}",
+                "description": "Required on every request: the service logs it, audits it and passes it to Equifax."
               }
             ],
             "url": {

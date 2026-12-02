@@ -8,8 +8,10 @@ import jakarta.validation.ConstraintViolationException;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -125,6 +127,27 @@ public class GlobalExceptionHandler {
                 "Required header '" + exception.getHeaderName() + "' is not present",
                 exception,
                 request);
+    }
+
+    /**
+     * The caller asked for a format this endpoint cannot give (for example JSON from the Prometheus endpoint). That is the
+     * caller's mistake, so it is a 406, not a server error. The answer is JSON whatever the caller asked for, because
+     * the formats they asked for are the ones that could not be produced.
+     *
+     * @param exception the failure
+     * @param request   the request
+     * @return a 406 with the error body
+     */
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity<ApiError> handleNotAcceptable(
+            HttpMediaTypeNotAcceptableException exception,
+            HttpServletRequest request
+    ) {
+        ResponseEntity<ApiError> answer = build(HttpStatus.NOT_ACCEPTABLE, "not_acceptable",
+                "The requested format is not available",
+                "This endpoint can answer: " + exception.getSupportedMediaTypes(),
+                exception, request);
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).contentType(MediaType.APPLICATION_JSON).body(answer.getBody());
     }
 
     /** Handles unreadable body and builds the error response. */

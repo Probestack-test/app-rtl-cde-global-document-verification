@@ -23,6 +23,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.mock.http.MockHttpInputMessage;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -190,5 +191,17 @@ class GlobalExceptionHandlerTest {
         assertEquals("c", error.getCorrelationId());
         assertEquals("t", error.getStackTrace());
         assertEquals(java.time.Instant.EPOCH, error.getTimestamp());
+    }
+
+    @Test
+    void aFormatThatCannotBeGivenIsA406WithTheFormatsThatCan() {
+        HttpMediaTypeNotAcceptableException exception =
+                new HttpMediaTypeNotAcceptableException(List.of(org.springframework.http.MediaType.TEXT_PLAIN));
+
+        ResponseEntity<ApiError> answer = handler.handleNotAcceptable(exception, request);
+
+        expect(answer, HttpStatus.NOT_ACCEPTABLE, "not_acceptable");
+        assertTrue(answer.getBody().getSystemMessage().contains("text/plain"));
+        assertEquals(org.springframework.http.MediaType.APPLICATION_JSON, answer.getHeaders().getContentType());
     }
 }

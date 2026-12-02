@@ -419,4 +419,27 @@ class ProxyEndToEndTest extends AbstractServiceTest {
         assertTrue(document.contains("api.read") && document.contains("api.write"));
         assertFalse(document.contains("scopes: https://api.equifax.com"));
     }
+
+    @Test
+    void aFormatTheEndpointCannotGiveIsA406AndNotAServerError() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setAccept(List.of(MediaType.APPLICATION_JSON));
+
+        ResponseEntity<String> answer = rest.exchange("/actuator/prometheus", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+
+        assertEquals(406, answer.getStatusCode().value());
+        assertTrue(answer.getBody().contains("not_acceptable"));
+        assertTrue(answer.getHeaders().getContentType().isCompatibleWith(MediaType.APPLICATION_JSON));
+    }
+
+    @Test
+    void prometheusAnswersTextWhenTextIsAsked() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setAccept(List.of(MediaType.TEXT_PLAIN));
+
+        ResponseEntity<String> answer = rest.exchange("/actuator/prometheus", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+
+        assertEquals(200, answer.getStatusCode().value());
+        assertTrue(answer.getBody().contains("jvm_"));
+    }
 }
