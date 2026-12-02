@@ -1,0 +1,117 @@
+{
+  "artifactId" : "global-document-verification",
+  "resourceId" : "6b0fc8c1b8cc4e02149db955",
+  "generatedAt" : "2026-12-02T09:57:11.445824567Z",
+  "mock" : {
+    "id" : "9cd91d2f-4cf5-4167-a942-7b68f467ec1e",
+    "microserviceId" : null,
+    "specMetadataId" : "6b0fe965ccca4e086789442e",
+    "apiSpecName" : "Global Document Verification",
+    "name" : "mock-global-document-verification",
+    "mockServiceName" : "mock-global-document-verification",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-d5c90b5a",
+    "mockUrl" : "mock-d5c90b5a",
+    "isPrivate" : false,
+    "delayMs" : 0,
+    "responseLatencyMs" : 0,
+    "requestCount" : 5,
+    "createdAt" : "2026-12-02T09:49:28.412Z",
+    "updatedAt" : "2026-12-02T09:50:13.282Z"
+  },
+  "endpoints" : [ {
+    "id" : "117f9680-a75d-4517-9c19-181682c8bbbd",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/initiate",
+      "bodySample" : "{\"tenantId\":\"Equifax\",\"applicationId\":\"Equifax\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"identity\":{\"contact\":{\"countryCode\":1,\"phone\":1231231234}}}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"2fdkjs543-asdf23wdfs-asdf2\",\"result\":{\"message\":\"DELIVERED\"}}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "27255000-8ab9-418c-bfed-c717f68b252c",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/status",
+      "bodySample" : "{\"tenantId\":\"equfiaxTest\",\"applicationId\":\"rome\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"re555-899-aeb0373-54kgfgk\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"details\":[{\"key\":\"deviceTrust\",\"value\":\"Y\"},{\"key\":\"deviceTrustReason\",\"value\":\"DeviceLowRisk\"},{\"key\":\"documentVerificationTrust\",\"value\":\"Y\"},{\"key\":\"documentVerificationTrustReasons\",\"value\":\"docFrontBackMatch,faceMatch,faceMatchHighConfidence,livenessLive\"},{\"key\":\"documentFrontScanReasons\",\"value\":\"\"},{\"key\":\"documentFrontScan\",\"value\":\"Y\"},{\"key\":\"documentBackScanReasons\",\"value\":\"\"},{\"key\":\"documentBackScan\",\"value\":\"Y\"},{\"key\":\"faceScan\",\"value\":\"Y\"},{\"key\":\"faceScanReasons\",\"value\":\"\"}],\"documentDetails\":{\"identifyingNumber\":123456789,\"issuer\":\"GA\",\"issuedDate\":\"12/01/2016\",\"expirationDate\":\"12/01/2020\",\"firstname\":\"driveFirstName\",\"lastname\":\"driverLastName\",\"addressLine1\":\"123 Main St\",\"city\":\"Atlanta\",\"state\":\"GA\",\"zip\":30005,\"dob\":\"12/02/2000\",\"sex\":\"F\",\"eyeColor\":\"BLUE\",\"height\":510,\"weight\":135,\"endorsements\":\"xx\",\"restrictions\":\"xx\"}}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "389fe68d-498d-4db1-ae32-1905e5901921",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/image-requests",
+      "bodySample" : "{\"tenantId\":\"equfiaxTest\",\"applicationId\":\"rome\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"re555-899-aeb0373-54kgfgk\",\"imageType\":\"front\",\"imageOrder\":\"1\",\"imageID\":\"33c8351f-59ea-45f2-88ed-471cf665a70c\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "[{\"imageId\":\"33c8351f-59ea-45f2-88ed-471cf665a70c\",\"userNote\":\"Utility bill\"},{\"imageId\":\"90cd0e63-e604-42cb-8e26-71c4fd284162\",\"userNote\":\"Gas bill\"}]",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "741f7b26-be34-4e09-9fb4-f762aec591cc",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/initiate-token",
+      "bodySample" : "{\"tenantId\":\"equfiaxTest\",\"applicationId\":\"rome\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"re555-899-aeb0373-54kgfgk\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"result\":{\"token\":\"a3649f1b-178a-4f5b-92e4-b0c1f14ef72f\"}}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "72c4c4ee-74dc-47f7-b8cf-b27a66edf25b",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/image-verification",
+      "bodySample" : "{\"tenantId\":\"string\",\"applicationId\":\"string\",\"consumerId\":\"string\",\"referenceTransactionId\":\"string\",\"data\":{\"documentVerification\":{\"documentFront\":\"string\",\"documentBack\":\"string\",\"selfieImage\":\"string\"}}}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"tenantId\":\"companyCustomer\",\"applicationId\":\"demoApp\",\"consumerId\":\"3e14c589921981bcaeb03e29a97a1023\",\"referenceTransactionId\":\"fdkjs543-asdf23wdfs-asdf2\",\"details\":[{\"key\":\"deviceTrust\",\"value\":\"Y\"},{\"key\":\"deviceTrustReason\",\"value\":\"DeviceLowRisk\"},{\"key\":\"documentVerificationTrust\",\"value\":\"N\"},{\"key\":\"documentVerificationTrust\",\"value\":\"N\"},{\"key\":\"documentVerificationTrustReasons\",\"value\":\"docIrregularOrTampered,faceNoMatch,faceMatchLowConfidence,livenessLive\"},{\"key\":\"documentFrontScanReasons\",\"value\":\"\"},{\"key\":\"documentFrontScan\",\"value\":\"Y\"},{\"key\":\"documentBackScanReasons\",\"value\":\"\"},{\"key\":\"documentBackScan\",\"value\":\"Y\"},{\"key\":\"faceScan\",\"value\":\"N\"},{\"key\":\"faceScanReasons\",\"value\":\"\"}],\"documentDetails\":{\"docType\":\"1\",\"docName\":\"USA (TX) Drivers License\",\"number\":\"A32040395031\",\"issuerNumber\":\"20180626131LD0320\",\"issuer\":\"IL\",\"issueDate\":\"06/26/2018\",\"expirationDate\":\"02/01/2022\",\"firstName\":\"IDINSTATE M\",\"lastName\":\"ADAMS\",\"middleName\":\"M\",\"addressLine1\":\"1975 HEATHER DRIVE\",\"addressLine2\":\"\",\"city\":\"AURORA\",\"stateCode\":\"IL\",\"zipCode\":\"605060000\",\"dateOfBirth\":\"02/01/1995\",\"sex\":\"F\",\"eyeColor\":\"BLU\",\"height\":\"063 IN\",\"weight\":\"135\",\"endorsements\":\"D\",\"restrictions\":\"\",\"phoneCode\":\"\",\"phoneNumber\":\"\",\"requestedDate\":\"\",\"submittedDate\":\"02/14/2023 12:54:18\"}}",
+      "delayMs" : 0
+    }
+  } ]
+}
